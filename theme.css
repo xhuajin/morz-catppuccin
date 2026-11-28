@@ -56,6 +56,18 @@ settings:
         value: ctp-accent-blue
       - label: Lavender
         value: ctp-accent-lavender
+  -
+    id: ctp-layout
+    title: Layout style
+    title.zh: 布局
+    type: class-select
+    allowEmpty: false
+    default: ctp-default-layout
+    options:
+      - label: default
+        value: ctp-default-layout
+      - label: quiet
+        value: ctp-quiet-layout
 */
 
 /* Catppuccin Latte */
@@ -589,6 +601,10 @@ body {
     --md-alert-color: var(--ctp-alert-caution);
 }
 
+.md-live .md-math-source {
+    background: var(--ctp-code-bg);
+}
+
 .pref-hotkey-row {
     height: 40px;
 }
@@ -617,8 +633,13 @@ body {
     align-items: center;
 }
 
-/* layout */
-.sidebar-open:not(.hide-statusbar) .titlebar {
+/* ctp-quiet-layout */
+.sidebar,
+.titlebar {
+    background-color: var(--ctp-mantle);
+}
+
+.ctp-quiet-layout .sidebar-open:not(.hide-statusbar) .titlebar {
     width: calc(100% - var(--sidebar-width) - 1px);
     margin-left: auto;
     padding-left: 0px;
@@ -626,29 +647,29 @@ body {
     border-bottom: 0;
 }
 
-.sidebar-open .titlebar>:first-child {
+.ctp-quiet-layout .sidebar-open .titlebar>:first-child {
     margin-left: 8px;
 }
 
-:not(.hide-statusbar) .titlebar {
+.ctp-quiet-layout :not(.hide-statusbar) .titlebar {
     background-color: var(--ctp-base);
     border-bottom: 0;
     z-index: 10;
 }
 
-.sidebar-open .sidebar {
+.ctp-quiet-layout .sidebar-open .sidebar {
     top: -40px;
     height: calc(100vh + 40px);
     border-right: 1px solid var(--ui-border);
     border-bottom: 1px solid var(--ui-border);
 }
 
-.sidebar-open:not(.hide-statusbar) .sidebar,
-.sidebar-open:not(.hide-statusbar) .statusbar {
+.ctp-quiet-layout .sidebar-open:not(.hide-statusbar) .sidebar,
+.ctp-quiet-layout .sidebar-open:not(.hide-statusbar) .statusbar {
     background-color: var(--side-bar-bg-color);
 }
 
-:not(.hide-statusbar) .statusbar {
+.ctp-quiet-layout :not(.hide-statusbar) .statusbar {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -657,7 +678,7 @@ body {
     height: 40px;
 }
 
-.sidebar-open:not(.hide-statusbar) .statusbar:after {
+.ctp-quiet-layout .sidebar-open:not(.hide-statusbar) .statusbar:after {
     content: "";
     position: absolute;
     top: 0;
@@ -669,22 +690,40 @@ body {
     border-left: 1px solid var(--ctp-border);
 }
 
-.statusbar .status-button {
+.ctp-quiet-layout .statusbar {
+    gap: 6px;
+}
+
+.ctp-quiet-layout .status-button {
+    display: none;
+}
+
+.ctp-quiet-layout .statusbar-progress+.status-button,
+.ctp-quiet-layout .status-button.status-theme,
+.ctp-quiet-layout .status-button.status-words {
+    display: flex;
     z-index: 1;
 }
 
-:not(.hide-statusbar) .editor-pane {
+.ctp-quiet-layout :not(.hide-statusbar) .editor-pane {
     max-height: calc(100% - 40px);
 }
 
 /* modal prefs */
+.modal,
 .modal.modal-prefs {
     width: min(90vw, 878px);
+    height: min(90vh, 600px);
 }
 
-.modal.modal-prefs .modal-body {
+.modal .modal-body {
     overflow-y: unset;
 }
+
+.prefs-theme-market.is-cards .pref-theme-results {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
 
 .prefs-nav-item:not(.active) {
     background-color: transparent;
@@ -809,6 +848,10 @@ body {
 
 /* sidebar */
 .sidebar-pane {
+    padding: 0.5em 0.25em;
+}
+
+.sidebar-pane.pane-tags {
     padding: 0.5em 0.75em;
 }
 
@@ -820,7 +863,7 @@ body {
 .pane-files .pane-header,
 .search-panel .search-box,
 .sidebar-recent-list {
-    padding: 0;
+    padding: 0 0.5em;
 }
 
 :is(.menu-item:hover .menu-trailing.is-compact, .menu-item:focus-visible .menu-trailing.is-compact) {
