@@ -886,3 +886,60 @@ body {
     border-end-start-radius: var(--ctp-radius);
     background-color: var(--ctp-mantle);
 }
+
+/* 文档属性 modal */
+.modal[aria-label="文档属性"],
+.modal[aria-label="Document properties"] {
+    width: min(60vw, 780px);
+    height: min(60vh, 700px);
+    padding: 0;
+    overflow: hidden;
+
+    .stats-table {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 6px 12px;
+    }
+
+    .stats-section~ :not(.stats-section):has(~ .stats-section),
+    .stats-section~ :not(.stats-section) {
+        background: var(--ctp-mantle);
+    }
+
+    .stats-table .stats-section+tr th {
+        border-top-left-radius: var(--ctp-radius);
+    }
+
+    .stats-table .stats-section+tr td {
+        border-top-right-radius: var(--ctp-radius);
+    }
+
+    tr:not(.stats-section):has(+ .stats-section) th {
+        border-bottom-left-radius: var(--ctp-radius);
+    }
+
+    tr:not(.stats-section):has(+ .stats-section) td {
+        border-bottom-right-radius: var(--ctp-radius);
+    }
+
+
+    .stats-table:last-child tr:last-child th {
+        border-bottom-left-radius: var(--ctp-radius);
+    }
+
+    .stats-table:last-child tr:last-child td {
+        border-bottom-right-radius: var(--ctp-radius);
+    }
+
+    tr:not(.stats-section)+.stats-section th {
+        padding-top: 20px;
+    }
+
+    .modal-footer {
+        display: none;
+    }
+}
