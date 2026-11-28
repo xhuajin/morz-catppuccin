@@ -1,0 +1,845 @@
+/* Catppuccin palette settings. */
+/* @settings
+name: Catppuccin for Morz
+id: morz-catppuccin
+settings:
+  -
+    id: ctp-color-scheme
+    title: Dark palette
+    title.zh: 暗色配色
+    type: class-select
+    allowEmpty: false
+    default: ctp-scheme-catppuccin-mocha
+    options:
+      -
+        label: Catppuccin Frappé
+        value: ctp-scheme-catppuccin-frappe
+      -
+        label: Catppuccin Macchiato
+        value: ctp-scheme-catppuccin-macchiato
+      -
+        label: Catppuccin Mocha
+        value: ctp-scheme-catppuccin-mocha
+  -
+    id: ctp-accent
+    title: accent color
+    title.zh: 强调色
+    type: class-select
+    allowEmpty: false
+    default: ctp-accent-blue
+    options:
+      - label: Rosewater
+        value: ctp-accent-rosewater
+      - label: Flamingo
+        value: ctp-accent-flamingo
+      - label: Pink
+        value: ctp-accent-pink
+      - label: Mauve
+        value: ctp-accent-mauve
+      - label: Red
+        value: ctp-accent-red
+      - label: Maroon
+        value: ctp-accent-maroon
+      - label: Peach
+        value: ctp-accent-peach
+      - label: Yellow
+        value: ctp-accent-yellow
+      - label: Green
+        value: ctp-accent-green
+      - label: Teal
+        value: ctp-accent-teal
+      - label: Sky
+        value: ctp-accent-sky
+      - label: Sapphire
+        value: ctp-accent-sapphire
+      - label: Blue
+        value: ctp-accent-blue
+      - label: Lavender
+        value: ctp-accent-lavender
+*/
+
+/* Catppuccin Latte */
+:root[data-theme="theme:catppuccin"] body:not(.theme-dark) {
+    /* 基础色映射（Palette） */
+    --ctp-rosewater: #dc8a78;
+    --ctp-flamingo: #dd7878;
+    --ctp-pink: #ea76cb;
+    --ctp-mauve: #8839ef;
+    --ctp-red: #d20f39;
+    --ctp-maroon: #e64553;
+    --ctp-peach: #fe640b;
+    --ctp-yellow: #df8e1d;
+    --ctp-green: #40a02b;
+    --ctp-teal: #179299;
+    --ctp-sky: #04a5e5;
+    --ctp-sapphire: #209fb5;
+    --ctp-blue: #1e66f5;
+    --ctp-lavender: #7287fd;
+
+    /* 中性色映射（Neutral） */
+    --ctp-base: #eff1f5;
+    --ctp-mantle: #e6e9ef;
+    --ctp-crust: #dce0e8;
+    --ctp-surface: #ccd0da;
+    --ctp-surface-secondary: #bcc0cc;
+    --ctp-surface-tertiary: #acb0be;
+    --ctp-overlay: #9ca0b0;
+    --ctp-overlay-secondary: #8c8fa1;
+    --ctp-overlay-tertiary: #7c7f93;
+    --ctp-muted-foreground: #6c6f85;
+    --ctp-secondary-foreground: #5c5f77;
+    --ctp-foreground: #4c4f69;
+    --ctp-selection: rgba(138, 173, 244, 0.28);
+}
+
+.ctp-accent-rosewater {
+    --ctp-accent: var(--ctp-rosewater);
+}
+
+.ctp-accent-flamingo {
+    --ctp-accent: var(--ctp-flamingo);
+}
+
+.ctp-accent-pink {
+    --ctp-accent: var(--ctp-pink);
+}
+
+.ctp-accent-mauve {
+    --ctp-accent: var(--ctp-mauve);
+}
+
+.ctp-accent-red {
+    --ctp-accent: var(--ctp-red);
+}
+
+.ctp-accent-maroon {
+    --ctp-accent: var(--ctp-maroon);
+}
+
+.ctp-accent-peach {
+    --ctp-accent: var(--ctp-peach);
+}
+
+.ctp-accent-yellow {
+    --ctp-accent: var(--ctp-yellow);
+}
+
+.ctp-accent-green {
+    --ctp-accent: var(--ctp-green);
+}
+
+.ctp-accent-teal {
+    --ctp-accent: var(--ctp-teal);
+}
+
+.ctp-accent-sky {
+    --ctp-accent: var(--ctp-sky);
+}
+
+.ctp-accent-sapphire {
+    --ctp-accent: var(--ctp-sapphire);
+}
+
+.ctp-accent-blue {
+    --ctp-accent: var(--ctp-blue);
+}
+
+.ctp-accent-lavender {
+    --ctp-accent: var(--ctp-lavender);
+}
+
+/* Catppuccin 基础配置 */
+:root[data-theme="theme:catppuccin"] body {
+    /* 覆盖自带的 root 上的值 */
+    --bg-color: var(--ctp-base);
+    --ui-bg: var(--ctp-base);
+    --text-color: var(--ctp-foreground);
+    --side-bar-bg-color: var(--ctp-mantle);
+    --control-text-color: var(--ctp-overlay-secondary);
+    --item-hover-bg-color: var(--ctp-surface);
+    --active-file-bg-color: var(--ctp-surface);
+    --active-file-text-color: var(--ctp-foreground);
+    --primary-color: var(--ctp-accent);
+    --ui-accent: var(--primary-color);
+    --select-text-bg-color: var(--ctp-selection);
+    --window-border: 1px solid var(--ctp-border);
+    --caret-color: var(--text-color);
+    --ui-border-color: var(--ctp-border);
+
+    /* 交互颜色映射（Interactive） */
+    --ctp-primary: var(--ctp-mauve);
+    --ctp-primary-foreground: var(--ctp-base);
+    --ctp-secondary: var(--ctp-surface);
+    --ctp-secondary-foreground: var(--ctp-foreground);
+    --ctp-muted: var(--ctp-surface-secondary);
+    --ctp-muted-foreground: var(--ctp-muted-foreground);
+    --ctp-border: var(--ctp-surface);
+    --ctp-input: var(--ctp-overlay-secondary);
+    --ctp-ring: var(--ctp-lavender);
+
+    --ctp-alert-note: var(--ctp-blue);
+    --ctp-alert-abstract: var(--ctp-sky);
+    --ctp-alert-info: var(--ctp-sapphire);
+    --ctp-alert-todo: var(--ctp-lavender);
+    --ctp-alert-tip: var(--ctp-green);
+    --ctp-alert-success: var(--ctp-green);
+    --ctp-alert-question: var(--ctp-yellow);
+    --ctp-alert-warning: var(--ctp-peach);
+    --ctp-alert-failure: var(--ctp-red);
+    --ctp-alert-danger: var(--ctp-red);
+    --ctp-alert-bug: var(--ctp-maroon);
+    --ctp-alert-example: var(--ctp-mauve);
+    --ctp-alert-quote: var(--ctp-overlay-tertiary);
+    --ctp-alert-important: var(--ctp-pink);
+    --ctp-alert-caution: var(--ctp-peach);
+    --ctp-alert-tint: 7%;
+
+    --ctp-h1: var(--ctp-red);
+    --ctp-h2: var(--ctp-peach);
+    --ctp-h3: var(--ctp-yellow);
+    --ctp-h4: var(--ctp-green);
+    --ctp-h5: var(--ctp-blue);
+    --ctp-h6: var(--ctp-mauve);
+
+    --ctp-code-bg: var(--ctp-crust);
+    --ctp-code-border: var(--ctp-surface-secondary);
+    --ctp-code-text: var(--ctp-foreground);
+    --ctp-inline-bg: var(--ctp-surface);
+    --ctp-inline-color: var(--ctp-peach);
+    --ctp-quote-bg: rgba(137, 180, 250, 0.1);
+    --ctp-quote-text: var(--ctp-secondary-foreground);
+    --ctp-table-head: rgba(137, 180, 250, 0.15);
+    --ctp-table-stripe: var(--ctp-mantle);
+    --ctp-mark: var(--ctp-surface-secondary);
+    --mark-bg-color: var(--ctp-mark);
+    --ctp-selection: rgba(137, 180, 250, 0.28);
+    --ctp-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    --ctp-page-bg: rgba(30, 30, 46, 0.85);
+    --ctp-page-bg-image: radial-gradient(1100px 460px at 50% -8%,
+            rgba(137, 180, 250, 0.1),
+            transparent 70%);
+    --ctp-page-overlay: transparent;
+    --ctp-sidebar-image: none;
+    --cm-keyword: var(--ctp-mauve);
+    --cm-number: var(--ctp-peach);
+    --cm-def: var(--ctp-blue);
+    --cm-type: var(--ctp-yellow);
+    --cm-property: var(--ctp-sky);
+    --cm-operator: var(--ctp-pink);
+    --cm-comment: var(--ctp-overlay-tertiary);
+    --cm-string: var(--ctp-green);
+    --cm-string-2: var(--ctp-teal);
+    --cm-meta: var(--ctp-yellow);
+    --cm-builtin: var(--ctp-sky);
+    --cm-tag: var(--ctp-red);
+    --cm-attribute: var(--ctp-peach);
+    --cm-header: #f38ba8;
+
+    --ctp-radius: 9px;
+}
+
+/* editor */
+#write h1 {
+    color: var(--ctp-h1);
+    font-size: 1.875em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    margin: 1.2em 0 0.5em;
+}
+
+#write h2 {
+    color: var(--ctp-h2);
+    font-size: 1.5em;
+    font-weight: 650;
+    line-height: 1.35;
+    margin: 1.55em 0 0.45em;
+    padding-bottom: 0.22em;
+    border-bottom: 1px solid var(--ctp-border);
+}
+
+#write h3 {
+    color: var(--ctp-h3);
+    font-size: 1.22em;
+    font-weight: 600;
+    margin: 1.35em 0 0.35em;
+}
+
+#write h4 {
+    color: var(--ctp-h4);
+    font-size: 1.06em;
+    font-weight: 600;
+    margin: 1.2em 0 0.3em;
+}
+
+#write h5 {
+    color: var(--ctp-h5);
+    font-size: 0.98em;
+    font-weight: 600;
+    margin: 1.1em 0 0.25em;
+}
+
+#write h6 {
+    color: var(--ctp-h6);
+    font-size: 0.92em;
+    font-weight: 600;
+    margin: 1em 0 0.2em;
+}
+
+/* The adapter inlines theme variables for its own rules (and keeps the #write
+   id in the live selector). These #write + two-class rules beat the adapted
+   rules without !important, so Settings → 自定义 CSS can retheme live. */
+#write .cm-line.md-heading.md-h1 {
+    color: var(--ctp-h1);
+}
+
+#write .cm-line.md-heading.md-h2 {
+    color: var(--ctp-h2);
+}
+
+#write .cm-line.md-heading.md-h3 {
+    color: var(--ctp-h3);
+}
+
+#write .cm-line.md-heading.md-h4 {
+    color: var(--ctp-h4);
+}
+
+#write .cm-line.md-heading.md-h5 {
+    color: var(--ctp-h5);
+}
+
+#write .cm-line.md-heading.md-h6 {
+    color: var(--ctp-h6);
+}
+
+#write .cm-line .md-link {
+    color: var(--ctp-accent-strong);
+    border-bottom-color: color-mix(in srgb, var(--ctp-accent) 32%, transparent);
+}
+
+#write :is(.cm-line, .md-table-wrap).md-quote {
+    background: var(--ctp-quote-bg);
+    border-left-color: var(--ctp-accent);
+    color: var(--ctp-quote-text);
+}
+
+#write .cm-line.md-quote.md-quote-first {
+    border-radius: var(--ctp-radius) var(--ctp-radius) 0 0;
+}
+
+#write .cm-line.md-quote.md-quote-last {
+    border-radius: 0 0 var(--ctp-radius) var(--ctp-radius);
+}
+
+#write .cm-line.md-quote.md-quote-first.md-quote-last {
+    border-radius: var(--ctp-radius);
+}
+
+#write .cm-line.md-quote:not(.md-quote-first):not(.md-quote-last) {
+    border-radius: 0;
+}
+
+#write .cm-line .md-code {
+    color: var(--ctp-inline-color);
+    background: var(--ctp-inline-bg);
+}
+
+#write .cm-line .md-tag {
+    color: var(--ctp-accent);
+}
+
+/* 高亮颜色优先：`.md-mark-red` 等在元素上写 --mark-bg-color；
+   只有没有颜色类时才回退 BT 的主题黄。 */
+#write .cm-line .md-mark {
+    background: var(--mark-bg-color, var(--ctp-mark));
+}
+
+#write p {
+    margin: 0 0 1em;
+}
+
+#write a {
+    color: var(--ctp-accent-strong);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--ctp-accent) 32%, transparent);
+}
+
+#write a:hover {
+    border-bottom-color: var(--ctp-accent);
+    background: var(--ctp-accent-softer);
+}
+
+#write strong {
+    color: var(--ctp-text);
+    font-weight: 650;
+}
+
+#write em {
+    color: inherit;
+}
+
+/* Inline code and code blocks. */
+#write code {
+    color: var(--ctp-inline-color);
+    background: var(--ctp-inline-bg);
+    border-radius: 4px;
+    padding: 0.08em 0.35em;
+}
+
+#write pre.md-fences {
+    border-radius: var(--ctp-radius);
+    box-shadow: var(--ctp-shadow);
+}
+
+.md-live .md-fences.md-code-first {
+    border-top-left-radius: var(--ctp-radius);
+    border-top-right-radius: var(--ctp-radius);
+}
+
+.md-live .md-fences.md-code-last {
+    border-bottom-left-radius: var(--ctp-radius);
+    border-bottom-right-radius: var(--ctp-radius);
+}
+
+.md-live .md-fences.md-code-first.md-code-last {
+    border-radius: var(--ctp-radius);
+}
+
+#write hr {
+    height: 2px;
+    border: 0;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--ctp-accent),
+            transparent);
+}
+
+/* Tables follow the same card language (export selectors; live uses variables). */
+#write table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ctp-border);
+    border-radius: var(--ctp-radius);
+    overflow: hidden;
+}
+
+#write .md-table-wrap {
+    border-radius: var(--ctp-radius);
+}
+
+/* Live preview：圆角改由滚动容器裁剪。表格自身的 overflow:hidden 对单元格背景
+   不可靠，表头方块会盖住圆角，看起来像“缺角”。 */
+.md-live #write .md-table-scroll {
+    border-radius: var(--ctp-radius);
+    overflow-y: hidden;
+    box-shadow: var(--ctp-shadow);
+}
+
+.md-live #write .md-table {
+    border-radius: 0;
+}
+
+#write table th {
+    background: var(--ctp-table-head);
+    border-color: var(--ctp-border);
+    font-weight: 600;
+}
+
+#write table td {
+    border-color: var(--ctp-border);
+}
+
+#write table tbody tr:nth-child(2n) {
+    background: var(--ctp-table-stripe);
+}
+
+#write mark {
+    background: var(--mark-bg-color, var(--ctp-mark));
+    border-radius: 3px;
+}
+
+#write kbd {
+    background: var(--ctp-bg-soft);
+    border-color: var(--ctp-border);
+}
+
+.md-live .md-list-bullet {
+    color: var(--ctp-accent);
+}
+
+.md-live .md-list-number {
+    color: var(--ctp-accent);
+    font-weight: 600;
+}
+
+.md-live .md-tag {
+    border: 1px solid color-mix(in srgb, var(--ctp-accent) 20%, transparent);
+}
+
+.md-live .md-task-checkbox {
+    accent-color: var(--ctp-accent);
+}
+
+/* Typography keeps the airy body rhythm, with tighter headings and code. */
+/* 段落行只设上下内边距（取上游 blockquote 的节奏，取代旧的「上 0 / 下 1.05em」）。
+   不能用 padding 简写：左右会被一起重置，覆盖引用行（callout 也走 .md-quote）
+   的 padding-left: 15px，标题因此贴边、看着不垂直居中。 */
+.md-live #write .cm-line.md-p {
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+
+#write li {
+    line-height: 1.78;
+}
+
+#write blockquote {
+    line-height: 1.75;
+}
+
+#write table {
+    line-height: 1.6;
+}
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    line-height: var(--ctp-heading-line-height);
+    letter-spacing: -0.008em;
+}
+
+#write h1 {
+    letter-spacing: -0.02em;
+}
+
+#write table th,
+#write table td {
+    padding: 7px 13px;
+}
+
+/* Callout：默认沿用官方 tint 卡片；传统/边框样式由 ctp-callout-style 选择后生效。 */
+body {
+    --md-alert-tint: var(--ctp-alert-tint);
+    --md-alert-radius: var(--ctp-callout-radius, var(--ctp-radius));
+}
+
+/* 类型色统一走 --ctp-alert-*：设置页里的 15 个颜色旋钮要能在实时预览里看到效果，
+   否则只有设置页的示意块和导出会变，用户会以为设置无效。 */
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-note {
+    --md-alert-color: var(--ctp-alert-note);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-abstract {
+    --md-alert-color: var(--ctp-alert-abstract);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-info {
+    --md-alert-color: var(--ctp-alert-info);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-todo {
+    --md-alert-color: var(--ctp-alert-todo);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-tip {
+    --md-alert-color: var(--ctp-alert-tip);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-success {
+    --md-alert-color: var(--ctp-alert-success);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-question {
+    --md-alert-color: var(--ctp-alert-question);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-warning {
+    --md-alert-color: var(--ctp-alert-warning);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-failure {
+    --md-alert-color: var(--ctp-alert-failure);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-danger {
+    --md-alert-color: var(--ctp-alert-danger);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-bug {
+    --md-alert-color: var(--ctp-alert-bug);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-example {
+    --md-alert-color: var(--ctp-alert-example);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-quote {
+    --md-alert-color: var(--ctp-alert-quote);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-important {
+    --md-alert-color: var(--ctp-alert-important);
+}
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-caution {
+    --md-alert-color: var(--ctp-alert-caution);
+}
+
+.pref-hotkey-row {
+    height: 40px;
+}
+
+.tree-row {
+    color: var(--ui-text);
+    gap: 8px;
+    background: transparent;
+    transition: color 0.1s ease-in-out, background 0.1s ease-in-out;
+
+    &:hover {
+        background: var(--ctp-base);
+        color: var(--ctp-foreground);
+    }
+}
+
+.pref-theme-preview-generated {
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    margin-top: 0.5em;
+    margin-left: 0.5em;
+}
+
+.tabbar {
+    align-items: center;
+}
+
+/* layout */
+.sidebar-open:not(.hide-statusbar) .titlebar {
+    width: calc(100% - var(--sidebar-width) - 1px);
+    margin-left: auto;
+    padding-left: 0px;
+    background-color: var(--ctp-base);
+    border-bottom: 0;
+}
+
+.sidebar-open .titlebar>:first-child {
+    margin-left: 8px;
+}
+
+:not(.hide-statusbar) .titlebar {
+    background-color: var(--ctp-base);
+    border-bottom: 0;
+    z-index: 10;
+}
+
+.sidebar-open .sidebar {
+    top: -40px;
+    height: calc(100vh + 40px);
+    border-right: 1px solid var(--ui-border);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.sidebar-open:not(.hide-statusbar) .sidebar,
+.sidebar-open:not(.hide-statusbar) .statusbar {
+    background-color: var(--side-bar-bg-color);
+}
+
+:not(.hide-statusbar) .statusbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 24px;
+    height: 40px;
+}
+
+.sidebar-open:not(.hide-statusbar) .statusbar:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--sidebar-width);
+    width: 100vw;
+    height: 40px;
+    background-color: var(--ctp-base);
+    border-left: 1px solid var(--ctp-border);
+}
+
+.statusbar .status-button {
+    z-index: 1;
+}
+
+:not(.hide-statusbar) .editor-pane {
+    max-height: calc(100% - 40px);
+}
+
+/* modal prefs */
+.modal.modal-prefs {
+    width: min(90vw, 878px);
+}
+
+.modal.modal-prefs .modal-body {
+    overflow-y: unset;
+}
+
+.prefs-nav-item:not(.active) {
+    background-color: transparent;
+    color: var(--ui-text);
+    transition: color 0.1s ease-in-out, background-color 0.1s ease-in-out;
+
+    &:hover {
+        background-color: var(--ui-hover);
+        color: var(--ui-strong);
+    }
+}
+
+.pref-button:not(.button-primary) {
+    background: var(--ctp-surface);
+    color: var(--ctp-foreground);
+    border: 1px solid var(--ctp-border);
+    transition: color 0.1s ease-in-out;
+    transition: background 0.1s ease-in-out;
+
+    &:hover {
+        background: var(--ctp-base);
+        color: var(--ctp-foreground);
+    }
+}
+
+
+/* 第三方主题 */
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="Third-party Themes"]>.prefs-group,
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="第三方主题"]>.prefs-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+
+    >h3 {
+        margin-bottom: 0.5em;
+    }
+}
+
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="Third-party Themes"]>.prefs-group .pref-folder,
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="第三方主题"]>.prefs-group .pref-folder {
+    background-color: var(--ctp-surface);
+    border-radius: 9px;
+    padding: 0.5em 1em;
+    order: 1;
+
+}
+
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="Third-party Themes"]>.prefs-group .pref-folder .pref-folder-actions,
+.modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="第三方主题"]>.prefs-group .pref-folder .pref-folder-actions {
+    position: absolute;
+    top: 0;
+    right: 1em;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 0.5fr;
+    direction: rtl;
+
+    * {
+        direction: ltr;
+    }
+
+    >:nth-child(2),
+    >:nth-child(4) {
+        background-color: transparent;
+        border: 0;
+        position: relative;
+        font-size: 0;
+        width: 28px;
+        height: 28px;
+        color: var(--ctp-surface-tertiary);
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--ctp-accent);
+        }
+    }
+
+    >:nth-child(3) {
+        background: var(--ctp-surface-secondary);
+        transition: background 0.1s ease-in-out;
+
+        &:hover {
+            background: var(--ctp-surface-tertiary);
+        }
+    }
+
+    >:nth-child(2)::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z'/></svg>") center / contain no-repeat;
+        -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z'/></svg>") center / contain no-repeat;
+    }
+
+    >:nth-child(4)::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-2.64-6.36'/><polyline points='21 3 21 9 15 9'/></svg>") center / contain no-repeat;
+        -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-2.64-6.36'/><polyline points='21 3 21 9 15 9'/></svg>") center / contain no-repeat;
+    }
+}
+
+@media (min-width: 878px) {
+    .modal.modal-prefs .pref-themes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* sidebar */
+.sidebar-pane {
+    padding: 0.5em 0.75em;
+}
+
+.pane-tags,
+.search-panel {
+    gap: 0.5em;
+}
+
+.pane-files .pane-header,
+.search-panel .search-box,
+.sidebar-recent-list {
+    padding: 0;
+}
+
+:is(.menu-item:hover .menu-trailing.is-compact, .menu-item:focus-visible .menu-trailing.is-compact) {
+    background: transparent;
+}
+
+/* status bar */
+.status-message.status-save>.icon {
+    width: 26px;
+    height: 26px;
+}
+
+/* right sidebar */
+.right-panel.visible {
+    height: calc(100% - 40px);
+    border-top: 1px solid var(--ctp-border);
+    border-left: 1px solid var(--ctp-border);
+    border-bottom: 1px solid var(--ctp-border);
+    border-start-start-radius: var(--ctp-radius);
+    border-end-start-radius: var(--ctp-radius);
+    background-color: var(--ctp-mantle);
+}

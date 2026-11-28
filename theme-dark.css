@@ -1,0 +1,108 @@
+body.theme-dark {
+  color-scheme: dark;
+}
+
+/* Catppuccin Macchiato */
+:root[data-theme="theme:catppuccin"]
+  body.theme-dark.ctp-scheme-catppuccin-macchiato {
+  /* 基础色映射（Palette） */
+  --ctp-rosewater: #f4dbd6;
+  --ctp-flamingo: #f0c6c6;
+  --ctp-pink: #f5bde6;
+  --ctp-mauve: #c6a0f6;
+  --ctp-red: #ed8796;
+  --ctp-maroon: #ee99a0;
+  --ctp-peach: #f5a97f;
+  --ctp-yellow: #eed49f;
+  --ctp-green: #a6da95;
+  --ctp-teal: #8bd5ca;
+  --ctp-sky: #91d7e3;
+  --ctp-sapphire: #7dc4e4;
+  --ctp-blue: #8aadf4;
+  --ctp-lavender: #b7bdf8;
+
+  /* 中性色映射（Neutral） */
+  --ctp-base: #24273a;
+  --ctp-mantle: #1e2030;
+  --ctp-crust: #181926;
+  --ctp-surface: #363a4f;
+  --ctp-surface-secondary: #494d64;
+  --ctp-surface-tertiary: #5b6078;
+  --ctp-overlay: #6e738d;
+  --ctp-overlay-secondary: #8087a2;
+  --ctp-overlay-tertiary: #939ab7;
+  --ctp-muted-foreground: #a5adcb;
+  --ctp-secondary-foreground: #b8c0e0;
+  --ctp-foreground: #cad3f5;
+  --ctp-selection: rgba(138, 173, 244, 0.28);
+}
+
+/* Catppuccin Frappé */
+:root[data-theme="theme:catppuccin"]
+  body.theme-dark.ctp-scheme-catppuccin-frappe {
+  /* 基础色映射（Palette） */
+  --ctp-rosewater: #f2d5cf;
+  --ctp-flamingo: #eebebe;
+  --ctp-pink: #f4b8e4;
+  --ctp-mauve: #ca9ee6;
+  --ctp-red: #e78284;
+  --ctp-maroon: #ea999c;
+  --ctp-peach: #ef9f76;
+  --ctp-yellow: #e5c890;
+  --ctp-green: #a6d189;
+  --ctp-teal: #81c8be;
+  --ctp-sky: #99d1db;
+  --ctp-sapphire: #85c1dc;
+  --ctp-blue: #8caaee;
+  --ctp-lavender: #babbf1;
+
+  /* 中性色映射（Neutral） */
+  --ctp-base: #303446;
+  --ctp-mantle: #292c3c;
+  --ctp-crust: #232634;
+  --ctp-surface: #414559;
+  --ctp-surface-secondary: #51576d;
+  --ctp-surface-tertiary: #626880;
+  --ctp-overlay: #737994;
+  --ctp-overlay-secondary: #838ba7;
+  --ctp-overlay-tertiary: #949cbb;
+  --ctp-muted-foreground: #a5adce;
+  --ctp-secondary-foreground: #b5bfe2;
+  --ctp-foreground: #c6d0f5;
+  --ctp-selection: rgba(140, 170, 238, 0.28);
+}
+
+/* Catppuccin Mocha */
+:root[data-theme="theme:catppuccin"]
+  body.theme-dark.ctp-scheme-catppuccin-mocha {
+  /* 基础色映射（Palette） */
+  --ctp-rosewater: #f5e0dc;
+  --ctp-flamingo: #f2cdcd;
+  --ctp-pink: #f5c2e7;
+  --ctp-mauve: #cba6f7;
+  --ctp-red: #f38ba8;
+  --ctp-maroon: #eba0ac;
+  --ctp-peach: #fab387;
+  --ctp-yellow: #f9e2af;
+  --ctp-green: #a6e3a1;
+  --ctp-teal: #94e2d5;
+  --ctp-sky: #89dceb;
+  --ctp-sapphire: #74c7ec;
+  --ctp-blue: #89b4fa;
+  --ctp-lavender: #b4befe;
+
+  /* 中性色映射（Neutral） */
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+  --ctp-surface: #313244;
+  --ctp-surface-secondary: #45475a;
+  --ctp-surface-tertiary: #585b70;
+  --ctp-overlay: #6c7086;
+  --ctp-overlay-secondary: #7f849c;
+  --ctp-overlay-tertiary: #9399b2;
+  --ctp-muted-foreground: #a6adc8;
+  --ctp-secondary-foreground: #bac2de;
+  --ctp-foreground: #cdd6f4;
+  --ctp-selection: #353749;
+}

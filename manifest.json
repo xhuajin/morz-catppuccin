@@ -1,0 +1,13 @@
+{
+  "id": "catppuccin",
+  "name": "Catppuccin",
+  "nameEn": "Catppuccin",
+  "version": "1.0.1",
+  "author": "Huajin",
+  "description": "Catppuccin theme for Morz with Latte, Frappé, Macchiato, and Mocha palette variants.",
+  "repo": "xhuajin/morz-catppuccin",
+  "homepage": "https://github.com/catppuccin/catppuccin",
+  "modes": ["light", "dark"],
+  "dark": "theme-dark.css",
+  "export": "export.css"
+}
