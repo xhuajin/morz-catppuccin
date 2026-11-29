@@ -8,5 +8,6 @@
   "repo": "xhuajin/morz-catppuccin",
   "homepage": "https://github.com/catppuccin/catppuccin",
   "modes": ["light", "dark"],
-  "dark": "theme-dark.css"
+  "dark": "theme-dark.css",
+  "preview": "preview.png"
 }
