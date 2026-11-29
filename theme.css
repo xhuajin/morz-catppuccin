@@ -710,14 +710,46 @@ body {
 }
 
 /* modal prefs */
-.modal,
-.modal.modal-prefs {
+.modal {
     width: min(90vw, 878px);
     height: min(90vh, 600px);
 }
 
-.modal.modal-prefs>.modal-header>h2 {
-    display: none;
+.modal.modal-prefs {
+    position: relative;
+    width: min(90vw, 878px);
+    height: min(90vh, 600px);
+    --ctp-prefs-nav-width: 180px;
+
+    .modal-header {
+        margin-left: calc(var(--ctp-prefs-nav-width) + 17px);
+        padding-left: 20px;
+    }
+
+    .modal-header>h2 {
+        /* display: none; */
+    }
+
+    .modal-header>h2+.pref-reset.prefs-header-reset {
+        margin-left: auto;
+    }
+
+    .prefs-nav {
+        /* position: absolute; */
+        top: -50px;
+        left: 0;
+        bottom: 0;
+        width: var(--ctp-prefs-nav-width);
+        padding-left: 8px;
+        padding-right: 8px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: -50px;
+        }
+    }
 }
 
 .modal .modal-body {
