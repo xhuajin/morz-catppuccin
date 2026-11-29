@@ -716,14 +716,58 @@ body {
     height: min(90vh, 600px);
 }
 
+.modal.modal-prefs>.modal-header>h2 {
+    display: none;
+}
+
 .modal .modal-body {
     overflow-y: unset;
 }
 
 .prefs-theme-market.is-cards .pref-theme-results {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    padding: 12px;
 }
 
+.prefs-theme-market.is-cards .pref-theme-market-preview {
+    border-radius: 6px;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-info {
+    pointer-events: none;
+    user-select: none;
+    cursor: default;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-info .pref-theme-market-desc {
+    display: none;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-info .pref-theme-market-title+small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-card {
+    padding: 12px;
+    gap: 8px;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-card:hover {
+    transform: unset;
+    box-shadow: inset 0 0 0 1px var(--ctp-accent);
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-card:hover .pref-theme-market-preview img {
+    transform: unset;
+}
+
+.prefs-theme-market.is-cards .pref-theme-market-card>.pref-theme-market-card-body {
+    padding: 0;
+}
 
 .prefs-nav-item:not(.active) {
     background-color: transparent;
