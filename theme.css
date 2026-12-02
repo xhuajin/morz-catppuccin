@@ -68,6 +68,14 @@ settings:
         value: ctp-default-layout
       - label: quiet
         value: ctp-quiet-layout
+  -
+    id: ctp-folder-colorful
+    title: Colorful file tree
+    title.zh: 彩色文件树
+    description: Folders take a tone from the Catppuccin palette by their name; files keep the default look.
+    description.zh: 文件夹按名称从 Catppuccin 调色板取色，文件保持默认样式。
+    type: class-toggle
+    default: false
 */
 
 /* Catppuccin Latte */
@@ -98,6 +106,7 @@ settings:
     --ctp-overlay: #9ca0b0;
     --ctp-overlay-secondary: #8c8fa1;
     --ctp-overlay-tertiary: #7c7f93;
+    --ctp-overlay-tertiary-rgb: 124, 127, 147;
     --ctp-muted-foreground: #6c6f85;
     --ctp-secondary-foreground: #5c5f77;
     --ctp-foreground: #4c4f69;
@@ -166,6 +175,8 @@ settings:
     --bg-color: var(--ctp-base);
     --ui-bg: var(--ctp-base);
     --text-color: var(--ctp-foreground);
+    --ui-text: var(--text-color);
+    --ui-hover: var(--ctp-mantle);
     --side-bar-bg-color: var(--ctp-mantle);
     --control-text-color: var(--ctp-overlay-secondary);
     --item-hover-bg-color: var(--ctp-surface);
@@ -173,7 +184,6 @@ settings:
     --active-file-text-color: var(--ctp-foreground);
     --primary-color: var(--ctp-accent);
     --ui-accent: var(--primary-color);
-    --select-text-bg-color: var(--ctp-selection);
     --window-border: 1px solid var(--ctp-border);
     --caret-color: var(--text-color);
     --ui-border-color: var(--ctp-border);
@@ -206,6 +216,21 @@ settings:
     --ctp-alert-caution: var(--ctp-peach);
     --ctp-alert-tint: 7%;
 
+    /* 彩色文件树：12 个色调固定从调色板取色，明暗配色自动跟随。色调由应用按文件夹名
+       首字符写入 data-folder-tone="0..11"，数字 1–9 对应色调 1–9（彩虹顺序）。 */
+    --ctp-folder-0: var(--ctp-red);
+    --ctp-folder-1: var(--ctp-peach);
+    --ctp-folder-2: var(--ctp-yellow);
+    --ctp-folder-3: var(--ctp-green);
+    --ctp-folder-4: var(--ctp-teal);
+    --ctp-folder-5: var(--ctp-sky);
+    --ctp-folder-6: var(--ctp-blue);
+    --ctp-folder-7: var(--ctp-lavender);
+    --ctp-folder-8: var(--ctp-mauve);
+    --ctp-folder-9: var(--ctp-pink);
+    --ctp-folder-10: var(--ctp-maroon);
+    --ctp-folder-11: var(--ctp-rosewater);
+
     --ctp-h1: var(--ctp-red);
     --ctp-h2: var(--ctp-peach);
     --ctp-h3: var(--ctp-yellow);
@@ -222,9 +247,10 @@ settings:
     --ctp-quote-text: var(--ctp-secondary-foreground);
     --ctp-table-head: rgba(137, 180, 250, 0.15);
     --ctp-table-stripe: var(--ctp-mantle);
-    --ctp-mark: var(--ctp-surface-secondary);
+    --ctp-mark: var(--ctp-rosewater);
     --mark-bg-color: var(--ctp-mark);
-    --ctp-selection: rgba(137, 180, 250, 0.28);
+    --ctp-selection: rgb(var(--ctp-overlay-tertiary-rgb), 30%);
+    --select-text-bg-color: var(--ctp-selection);
     --ctp-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     --ctp-page-bg: rgba(30, 30, 46, 0.85);
     --ctp-page-bg-image: radial-gradient(1100px 460px at 50% -8%,
@@ -365,6 +391,7 @@ settings:
    只有没有颜色类时才回退 BT 的主题黄。 */
 #write .cm-line .md-mark {
     background: var(--mark-bg-color, var(--ctp-mark));
+    color: var(--ctp-mantle);
 }
 
 #write p {
@@ -468,6 +495,7 @@ settings:
 
 #write mark {
     background: var(--mark-bg-color, var(--ctp-mark));
+    color: var(--ctp-mantle);
     border-radius: 3px;
 }
 
@@ -609,11 +637,13 @@ body {
     height: 40px;
 }
 
-.tree-row {
+.tree-window .tree-row {
     color: var(--ui-text);
     gap: 8px;
     background: transparent;
     transition: color 0.1s ease-in-out, background 0.1s ease-in-out;
+    border-radius: 0;
+    margin: 0;
 
     &:hover {
         background: var(--ctp-base);
@@ -621,12 +651,82 @@ body {
     }
 }
 
+/* 彩色文件树：只染文件夹行（.tree-dir），文件行不受影响。色调来自上面的
+   --ctp-folder-*，明暗配色自动跟随。 */
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="1"] {
+    --ctp-folder-here: var(--ctp-folder-1);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="2"] {
+    --ctp-folder-here: var(--ctp-folder-2);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="3"] {
+    --ctp-folder-here: var(--ctp-folder-3);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="4"] {
+    --ctp-folder-here: var(--ctp-folder-4);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="5"] {
+    --ctp-folder-here: var(--ctp-folder-5);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="6"] {
+    --ctp-folder-here: var(--ctp-folder-6);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="7"] {
+    --ctp-folder-here: var(--ctp-folder-7);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="8"] {
+    --ctp-folder-here: var(--ctp-folder-8);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="9"] {
+    --ctp-folder-here: var(--ctp-folder-9);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="10"] {
+    --ctp-folder-here: var(--ctp-folder-10);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="11"] {
+    --ctp-folder-here: var(--ctp-folder-11);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir .tree-name {
+    color: color-mix(in srgb, var(--ctp-folder-here) 78%, var(--ctp-foreground));
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir>.icon {
+    color: var(--ctp-folder-here);
+    opacity: 0.85;
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir:hover {
+    background: color-mix(in srgb, var(--ctp-folder-here) 12%, transparent);
+}
+
+body.ctp-folder-colorful #morz .file-tree .tree-dir:is(.selected, .active) {
+    background: color-mix(in srgb, var(--ctp-folder-here) 16%, transparent);
+}
+
+
 .pref-theme-preview-generated {
     border-start-end-radius: 0;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
     margin-top: 0.5em;
     margin-left: 0.5em;
+}
+
+.prefs-theme-preview-folder-icon>.icon {
+    color: var(--ctp-folder-here);
+    margin-inline-end: 0.75em;
+    vertical-align: text-bottom;
 }
 
 .tabbar {
@@ -721,24 +821,73 @@ body {
     height: min(90vh, 600px);
     --ctp-prefs-nav-width: 180px;
 
+    .prefs {
+        grid-template-columns: calc(var(--ctp-prefs-nav-width) + 17px) minmax(0px, 1fr);
+        height: 100%;
+    }
+
     .modal-header {
         margin-left: calc(var(--ctp-prefs-nav-width) + 17px);
-        padding-left: 20px;
+        padding-left: 26px;
+        z-index: 10;
     }
 
     .modal-header>h2 {
-        /* display: none; */
+        display: none;
     }
 
     .modal-header>h2+.pref-reset.prefs-header-reset {
         margin-left: auto;
     }
 
+    .modal-body {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 12px;
+    }
+
+    .prefs-content {
+        margin-top: 36px;
+        padding-top: 0;
+        padding-left: 36px;
+    }
+
+    .prefs-search {
+        box-sizing: border-box;
+        min-height: var(--touch-target);
+        margin-left: 12px;
+        margin-right: 12px;
+        color: var(--ui-strong);
+        border: 1px solid var(--ui-border);
+        background: var(--ui-bg);
+        border-radius: 6px;
+        padding: 0 6px;
+
+        &:has(>input:focus-visible, >input:active, >input:focus) {
+            outline: 2px solid var(--ctp-ring);
+            offset: -1px;
+        }
+
+        >input {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--ui-strong);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        >input:focus,
+        >input:hover,
+        >input:active,
+        >input:focus-visible {
+            outline: none;
+        }
+    }
+
     .prefs-nav {
-        /* position: absolute; */
-        top: -50px;
-        left: 0;
-        bottom: 0;
         width: var(--ctp-prefs-nav-width);
         padding-left: 8px;
         padding-right: 8px;
@@ -746,9 +895,39 @@ body {
         &::after {
             content: "";
             position: absolute;
-            top: 0;
-            bottom: -50px;
+            top: -60px;
+            right: 0;
+            bottom: -80px;
         }
+    }
+
+    .pref-row {
+        display: flex;
+        align-items: start;
+    }
+
+    .prefs-label {
+        margin-block: calc((1lh - 10px) / 2);
+        margin-inline: calc((1lh - 10px) / 2);
+    }
+
+    .pref-color-hex {
+        min-width: 4em;
+    }
+
+    /* 第三方插件 */
+    .plugin-manager {
+        gap: 32px;
+    }
+
+    .plugin-split-nav::-webkit-scrollbar {
+        display: none;
+        width: 0;
+    }
+
+    /* 第三方主题 */
+    .pref-folder-path {
+        max-width: 75%;
     }
 }
 
@@ -825,6 +1004,18 @@ body {
     }
 }
 
+.pref-hotkey-actions>.pref-hotkey-clear {
+    order: -1;
+    opacity: 0;
+}
+
+.pref-hotkey-row:hover .pref-hotkey-clear,
+.pref-hotkey-actions>.pref-hotkey-clear:hover {
+    opacity: 0.6;
+    background-color: transparent;
+    color: var(--ctp-red);
+}
+
 
 /* 第三方主题 */
 .modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="Third-party Themes"]>.prefs-group,
@@ -841,7 +1032,7 @@ body {
 
 .modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="Third-party Themes"]>.prefs-group .pref-folder,
 .modal.modal-prefs .modal-body .prefs-content>.prefs-section[aria-label="第三方主题"]>.prefs-group .pref-folder {
-    background-color: var(--ctp-surface);
+    background-color: var(--ctp-mantle);
     border-radius: 9px;
     padding: 0.5em 1em;
     order: 1;
